@@ -69,7 +69,7 @@ public class MLDSADirectSign {
         X509Certificate cert = cag.getSelfCertificate(new X500Name("CN=Me"), 1000);
 
         // 1. Confirm SHA-512 is always used
-        byte[] pNoSignAttrs = PKCS7.generateSignedData("ML-DSA-65", null,
+        byte[] pNoSignAttrs = PKCS7.generateNewSignedData("ML-DSA-65", null,
                 sk, new X509Certificate[] { cert },
                 new byte[100], true,
                 true,  // directSign, no signed attrs
@@ -80,7 +80,7 @@ public class MLDSADirectSign {
         Asserts.assertEQ(DerValue.tag_Sequence,
                 DerUtils.innerDerValue(pNoSignAttrs, "10403").tag);
 
-        byte[] pSignAttrs = PKCS7.generateSignedData("ML-DSA-65", null,
+        byte[] pSignAttrs = PKCS7.generateNewSignedData("ML-DSA-65", null,
                 sk, new X509Certificate[] { cert },
                 new byte[100], true,
                 false,  // not directSign, with signed attrs
